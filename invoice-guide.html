@@ -452,7 +452,7 @@ aside .city{z-index:0}
 #invoice .fields{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
 #invoice:has(.add-method[open]) main{display:none}
 #invoice dialog.add-method{position:static;width:auto;max-width:none;height:calc(100vh - 60px);max-height:none;margin:0 0 0 var(--side);border-radius:0;box-shadow:none;background:#f5f7fa}
-#invoice .add-method .scroll{flex:1;min-height:0;padding:16px;scrollbar-width:thin;scrollbar-color:#d6d9df transparent}
+#invoice .add-method .scroll{scrollbar-gutter:stable;flex:1;min-height:0;padding:16px;scrollbar-width:thin;scrollbar-color:#d6d9df transparent}
 #invoice .add-method .crumb{margin-bottom:12px;color:#52617e}
 #invoice .add-method .crumb button:hover{color:#2132ad}
 #invoice .add-method .crumb span{color:#182745}
@@ -636,11 +636,12 @@ aside:has(#audit-sub button:not([style*="display: none"])){padding-bottom:50px}
 #invoice .guide-step>.rich-result>p:first-child{font-weight:600;color:#1f304a}
 
 /* 出处：用户提供的查看页基本信息截图 */
-#invoice .fields.adding:has(.guide-value){gap:24px 48px;padding-bottom:36px}
+#invoice .guide-value>.rich-result{width:min(100%,800px);overflow-wrap:anywhere;overflow-x:auto}
 #invoice .guide-value{min-width:0;line-height:20px;overflow-wrap:anywhere}
-#invoice .guide-value>span{display:block;color:#8b94a5;margin-bottom:10px}
+#invoice .guide-value>span{display:block;color:#848ea3;line-height:19px;margin-bottom:9px}
 #invoice .guide-value>[data-field]{color:#182745}
-#invoice .guide-value>div:not(.rich-result){white-space:pre-wrap}
+#invoice .guide-value>div:not(.rich-result){white-space:pre-wrap;min-height:32px;padding-block:6px;box-sizing:border-box}
+#invoice .guide-value>:is([data-field="修改内容"],[data-field="注意事项"],[data-field="修改后操作"]){min-height:84px}
 #invoice .guide-value>.rich-result>:first-child{margin-top:0}
 #invoice .guide-value>.rich-result>:last-child{margin-bottom:0}
 </style></head><body class="anno-preview-mode annotations-hidden"><div id="app">
@@ -800,7 +801,7 @@ aside:has(#audit-sub button:not([style*="display: none"])){padding-bottom:50px}
 </template>
 <h3 v-if="group.heading">{{t(group.heading)}}</h3>
 <template v-for="key in group.keys" :key="key">
-<div v-if="viewing" class="guide-value" :class="{wide:key==='问题原因'||key==='异常说明'}">
+<div v-if="viewing" class="guide-value" :class="{wide:key==='异常说明'}">
 <span>{{t(key)}}</span>
 <div v-if="key==='异常说明'" class="rich-result" :data-field="key" aria-readonly="true" v-html="valueOf(key)?descriptionHtml(draft[writing]):'—'"></div>
 <div v-else :data-field="key" aria-readonly="true">{{(key==='适用系统'?draft.system:valueOf(key))||'—'}}</div>
