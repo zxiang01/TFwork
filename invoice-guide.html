@@ -520,6 +520,41 @@ aside:has(#audit-sub button:not([style*="display: none"])){padding-bottom:50px}
 #invoice .rich-result input{width:auto}
 #invoice .rich-result a{color:#2132ad;text-decoration:underline}
 
+#invoice .fields.adding > :is(label.guide-memo,.guide-value):has([data-field="修改内容"]){grid-column-start:1}
+#invoice .fields.adding label.guide-memo textarea{height:84px;min-height:84px;max-height:84px;resize:none;overflow:auto}
+#invoice .fields.adding label{min-width:0;align-content:start}
+#invoice .guide-search.translated input:nth-child(2){width:240px}
+#invoice-methods .guide-status{display:inline-block;border:1px solid #d5f0c6;border-radius:4px;padding:0 9px;color:#41961c;background:#f0f9eb;font-size:12px;line-height:22px}
+#invoice-methods .guide-status.off{background:#f5f6f8;color:#727b8c;border-color:#e2e5ec}
+#invoice-methods .guide-time{font-size:13px;font-variant-numeric:tabular-nums}
+#invoice-methods .grid{container-type:inline-size;isolation:isolate;min-width:0;overflow:auto;overscroll-behavior-x:contain;--action-width:242px;scroll-padding-right:var(--action-width)}
+#invoice-methods:not(:lang(zh)) .grid{--action-width:400px}
+#invoice #invoice-methods table{--list-width:max(calc(1482px + var(--action-width)),100cqw);--code-width:clamp(180px,11cqw,240px);--guide-unit:calc((var(--list-width) - var(--code-width) - var(--action-width)) / 81)}
+#invoice #invoice-methods th.return-code-head{width:var(--code-width);white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#invoice #invoice-methods tr>th.return-code-head:not(.guide-check){padding-inline:6px}
+@container (max-width:1280px){
+ #invoice #invoice-methods tr>th.return-code-head:not(.guide-check){font-size:13px}
+}
+@media(max-width:1150px){
+ body:has(#invoice-methods):not(:has(#invoice main:first-of-type[style*="display: none"])){min-width:0}
+ body:has(#invoice-methods) header,#invoice main:has(#invoice-methods){min-width:0}
+ #invoice .guide-search.translated input:first-child{min-width:0;flex:1}
+ #invoice .guide-search.translated input:nth-child(2){width:25%}
+}
+#invoice #invoice-methods table{min-width:var(--list-width);width:100%;table-layout:fixed}
+#invoice #invoice-methods tr>.guide-action-column{position:sticky;right:0;z-index:2;background:#fff;box-shadow:inset 1px 0 #dce3f0,inset 0 -1px #e6ebf5,-6px 0 9px -5px #23345242}
+#invoice #invoice-methods thead tr>th.guide-action-column{top:0;z-index:4;background:#f5f7fa}
+#invoice #invoice-methods tbody tr:hover td:last-child{background-color:#f7f9fd}
+#invoice #invoice-methods tr>:is(th,td):not(.guide-check){padding-inline:clamp(5px,calc(1.2vw - 11px),12px);overflow-wrap:anywhere}
+#invoice #invoice-methods .system-label,#invoice #invoice-methods .guide-status{max-width:100%;box-sizing:border-box;padding-inline:4px;white-space:normal;overflow-wrap:anywhere}
+#invoice #invoice-methods td:last-child:not([colspan]){white-space:normal}
+#invoice #invoice-methods .guide-actions button{flex:none;margin:0;white-space:nowrap;overflow-wrap:normal}
+#invoice #invoice-methods .guide-actions{display:flex;flex-wrap:nowrap;gap:4px clamp(7px,.62vw,12px);align-items:center}
+@media(max-width:1550px){
+ #invoice #invoice-methods tr>:is(th,td){font-size:13px;line-height:20px}
+ #invoice #invoice-methods .guide-time{font-size:12px}
+ #invoice #invoice-methods .system-label,#invoice #invoice-methods .guide-status{padding-inline:2px;font-size:11px}
+}
 #invoice .guide-search{flex:none;margin:12px 0}
 #invoice .guide-search input{width:240px;height:32px}
 #invoice .guide-search.translated input{width:min(530px,60%)}
@@ -536,9 +571,7 @@ aside:has(#audit-sub button:not([style*="display: none"])){padding-bottom:50px}
 .invoice-export-menu .el-dropdown-menu__item{padding:5px 16px;line-height:22px;color:#182745;white-space:nowrap}
 .invoice-export-menu .el-dropdown-menu__item:not(.is-disabled):is(:hover,:focus){color:#194dff;background:#f3f6ff}
 
-#invoice #invoice-methods table{min-width:1580px}
-#invoice #invoice-methods:not(:lang(zh)) table{min-width:1770px}
-#invoice-methods tr:not(:has([colspan]))>:last-child{position:sticky;right:0;background:white;box-shadow:-4px 0 6px -5px #8d99ad}
+
 #invoice #invoice-methods thead tr>:last-child{background:#f5f7fa}
 #invoice-methods tbody tr:hover td:last-child{background:#f7f9fd}
 #invoice-methods td button{margin-right:12px}
@@ -610,7 +643,6 @@ aside:has(#audit-sub button:not([style*="display: none"])){padding-bottom:50px}
 #invoice .guide-value>div:not(.rich-result){white-space:pre-wrap}
 #invoice .guide-value>.rich-result>:first-child{margin-top:0}
 #invoice .guide-value>.rich-result>:last-child{margin-bottom:0}
-#invoice-methods:lang(en) tr:not(:has([colspan]))>:last-child,#invoice-methods:lang(pt) tr:not(:has([colspan]))>:last-child,#invoice-methods:lang(es) tr:not(:has([colspan]))>:last-child{width:320px!important}
 </style></head><body class="anno-preview-mode annotations-hidden"><div id="app">
 <aside>
 <h1><svg viewBox="0 0 32 32" style="fill:white;stroke:none"><path d="M0 0H32V10H15V32H7V10H0ZM18 13H32V23H25V32H18Z"/></svg><span>租户管理后台</span></h1>
@@ -657,6 +689,7 @@ aside:has(#audit-sub button:not([style*="display: none"])){padding-bottom:50px}
 <main v-show="active"><div class="crumb">{{t('业务管理')}}<b>/</b>{{t(title)}}</div>
 <form class="audit-filters guide-search" :class="{translated:lang!==0}" @submit.prevent="search">
 <input v-model="filterText" :aria-label="t('税局/平台/本地返回码')" :placeholder="t('请输入')+t('税局/平台/本地返回码')">
+<input v-model="reasonText" :aria-label="t('问题原因')" :placeholder="t('请输入')+t('问题原因')">
 <button type="submit">{{t('查询')}}</button><button type="button" @click="resetFilter">{{t('重置')}}</button>
 </form>
 <section id="invoice-methods" role="tabpanel" :aria-label="system||t('全部')" data-annotation="CN.开票异常处理配置.列表">
@@ -674,31 +707,35 @@ aside:has(#audit-sub button:not([style*="display: none"])){padding-bottom:50px}
 </el-dropdown>
 <button class="guide-refresh" @click="reload"><svg viewBox="0 0 16 16"><path d="M3 2v4h4M3 6a5 5 0 0 1 10 2M13 14v-4H9m4 0a5 5 0 0 1-10-2"/></svg>{{t('刷新')}}</button></div><div class="grid" ref="listGrid"><table :class="{empty:!displayed.length}">
 <thead><tr>
-<th class="guide-check"><input type="checkbox" :aria-label="t('全选')" :checked="allChecked" :indeterminate="checkedRows.length>0&&!allChecked" :disabled="!pageRows.length" @change="selectPage($event.target.checked)"></th>
-<th style="width:112px">{{t('指引编号')}}</th>
-<th style="width:150px">{{t('适用系统')}}</th>
-<th style="width:180px">{{t('税局/平台/本地返回码')}}</th>
-<th>{{t('问题原因')}}</th>
-<th>{{t('修改位置')}}</th>
-<th>{{t('菜单路由')}}</th>
-<th>{{t('修改内容')}}</th>
-<th style="width:104px">{{t('操作人')}}</th>
-<th style="width:175px">{{t('操作时间')}}</th>
-<th style="width:204px">{{t('操作')}}</th>
+<th class="guide-check" style="width:calc(var(--guide-unit) * 2.5)"><input type="checkbox" :aria-label="t('全选')" :checked="allChecked" :indeterminate="checkedRows.length>0&&!allChecked" :disabled="!pageRows.length" @change="selectPage($event.target.checked)"></th>
+<th style="width:calc(var(--guide-unit) * 6)">{{t('指引编号')}}</th>
+
+<th class="return-code-head" :title="t('税局/平台/本地返回码')">{{t('税局/平台/本地返回码')}}</th>
+<th style="width:calc(var(--guide-unit) * 10)">{{t('问题原因')}}</th>
+<th style="width:calc(var(--guide-unit) * 10)">{{t('修改位置')}}</th>
+<th style="width:calc(var(--guide-unit) * 8)">{{t('菜单路由')}}</th>
+<th style="width:calc(var(--guide-unit) * 14)">{{t('修改内容')}}</th>
+<th style="width:calc(var(--guide-unit) * 6.5)">{{t('所属产品')}}</th>
+<th style="width:calc(var(--guide-unit) * 4.5)">{{t('状态')}}</th>
+<th style="width:calc(var(--guide-unit) * 7)">{{t('人员')}}</th>
+<th style="width:calc(var(--guide-unit) * 12.5)">{{t('时间')}}</th>
+<th class="guide-action-column" style="width:var(--action-width)">{{t('操作')}}</th>
 </tr></thead>
 <tbody><tr v-for="{row,i,operation} in pageRows" :key="i">
 <td class="guide-check"><input type="checkbox" :aria-label="row.system+' '+row.code" v-model="checkedRows" :value="i"></td>
 <td>{{row.guideNo}}</td>
-<td><span class="system-label">{{row.system}}</span></td>
+
 <td>{{row.code}}</td>
 <td>{{content(row,'问题原因')||'—'}}</td>
 <td>{{content(row,'修改位置')}}</td>
 <td>{{content(row,'菜单路由')||'—'}}</td>
 <td>{{content(row,'修改内容')}}</td>
-<td>{{operation?.account||'—'}}</td>
-<td>{{operation?.at?audit.formatTime(operation.at):'—'}}</td>
-<td><button @click="edit(i,true)">{{t('查看')}}</button><button @click="edit(i)">{{t('编辑')}}</button><button @click="show(row)">{{t('预览')}}</button><button class="danger" @click="askRemove(row)">{{t('删除')}}</button></td></tr>
-<tr v-if="!displayed.length"><td colspan="11"><span>{{t('暂无数据')}}</span></td></tr></tbody>
+<td><span class="system-label">{{row.system}}</span></td>
+<td><span class="guide-status" :class="{off:!row.enabled}">{{statusLabel(row.enabled)}}</span></td>
+<td><div>{{t('创建')}}：{{row.createdBy||'—'}}</div><div v-if="row.updatedBy?.trim()">{{t('更新')}}：{{row.updatedBy}}</div></td>
+<td class="guide-time"><div>{{t('创建')}}：{{row.createdAt?audit.formatTime(row.createdAt):'—'}}</div><div v-if="row.updatedAt">{{t('更新')}}：{{audit.formatTime(row.updatedAt)}}</div></td>
+<td class="guide-action-column"><div class="guide-actions"><button @click="edit(i,true)">{{t('查看')}}</button><button @click="edit(i)">{{t('编辑')}}</button><button @click="show(row)">{{t('预览')}}</button><button class="toggle-guide" @click="toggleGuide(i)">{{t(row.enabled?'停用':'启用')}}</button><button v-if="row.enabled===false" class="danger" @click="askRemove(row)">{{t('删除')}}</button></div></td></tr>
+<tr v-if="!displayed.length"><td colspan="12"><span>{{t('暂无数据')}}</span></td></tr></tbody>
 </table></div><div class="guide-pages">
 <span>{{t('共 {n} 条').replace('{n}',displayed.length)}}</span>
 <label><select v-model.number="pageSize" @change="page=1" :aria-label="t('每页条数')"><option v-for="n in [10,20,50,100]" :value="n">{{t('{n}条/页').replace('{n}',n)}}</option></select></label>
@@ -773,9 +810,13 @@ aside:has(#audit-sub button:not([style*="display: none"])){padding-bottom:50px}
 <rich-description :key="editSession+'-'+writing+'-'+lang" :language="lang" :source="draft[writing]" :mandatory="required(key)" :invalid="!!errors[key]&&required(key)" :placeholder="t('请输入')+t(key)" @update="changeDescription"></rich-description>
 <small v-if="errors[key]&&required(key)" class="error">{{errors[key]}}</small>
 </div>
-<label v-else :class="{wide:key==='问题原因'}">
+<label v-else :class="{'guide-memo':['修改内容','注意事项','修改后操作'].includes(key)}">
 <span :class="{req:!viewing&&required(key)}">{{t(key)}}</span>
-<select v-if="key==='适用系统'" v-model="draft.system" :data-field="key" :disabled="viewing" :aria-invalid="!!errors[key]" :aria-required="!viewing" :class="{blank:!draft.system}" @change="delete errors[key]">
+<select v-if="key==='状态'" v-model="draft.enabled" data-field="状态" aria-required="true">
+<option :value="true">{{statusLabel(true)}}</option>
+<option :value="false">{{statusLabel(false)}}</option>
+</select>
+<select v-else-if="key==='适用系统'" v-model="draft.system" :data-field="key" :disabled="viewing" :aria-invalid="!!errors[key]" :aria-required="!viewing" :class="{blank:!draft.system}" @change="delete errors[key]">
 <option value="" disabled hidden>{{t('请选择适用系统')}}</option>
 <option v-for="name in systems" :key="name" :value="name">{{name}}</option>
 </select>
@@ -829,7 +870,7 @@ window.__USER_ANNOTATIONS__=[
     "number": 1,
     "title": "查看",
     "content": "",
-    "fieldSpecs": "| 字段名称 | 类型 | 是否必填/必选 | 默认值 | 约束规则 |\n| --- | --- | --- | --- | --- |\n| 适用系统 | 只读文本 | 否 | 回显 | 显示所选指引所属的系统。 |\n| 税局/平台/本地返回码 | 只读文本 | 否 | 回显 | 显示该指引各语言共用的税局/平台/本地返回码。 |\n| 返回原文 | 只读文本 | 否 | 回显 | 位于返回码右侧，未填写时显示“—”。 |\n| 问题原因 | 只读文本 | 否 | 回显 | 显示所选语言已保存的问题原因，未填写时显示“—”。 |\n| 异常说明 | 只读文本 | 否 | 回显 | 单独占一行，保留所选语言已保存的富文本格式，未填写时显示“—”。 |\n| 修改位置 | 只读文本 | 否 | 回显 | 显示所选语言已保存的修改位置，未填写时显示“—”。 |\n| 菜单路由 | 只读文本 | 否 | 回显 | 显示所选语言已保存的菜单路由，未填写时显示“—”。 |\n| 修改内容 | 只读文本 | 否 | 回显 | 显示所选语言已保存的修改内容，未填写时显示“—”。 |\n| 注意事项 | 只读文本 | 否 | 回显 | 显示所选语言已保存的注意事项，未填写时显示“—”。 |\n| 修改后操作 | 只读文本 | 否 | 回显 | 显示所选语言已保存的修改后操作，未填写时显示“—”。 |",
+    "fieldSpecs": "| 字段名称 | 类型 | 是否必填/必选 | 默认值 | 约束规则 |\n| --- | --- | --- | --- | --- |\n| 适用系统 | 只读文本 | 否 | 回显 | 显示所选指引所属的系统。 |\n| 税局/平台/本地返回码 | 只读文本 | 否 | 回显 | 显示该指引各语言共用的税局/平台/本地返回码。 |\n| 返回原文 | 只读文本 | 否 | 回显 | 位于返回码右侧，未填写时显示“—”。 |\n| 状态 | 只读文本 | 否 | 回显 | 显示当前指引的状态，取值为“启用”或“停用”。 |\n| 问题原因 | 只读文本 | 否 | 回显 | 显示所选语言已保存的问题原因，未填写时显示“—”。 |\n| 异常说明 | 只读文本 | 否 | 回显 | 单独占一行，保留所选语言已保存的富文本格式，未填写时显示“—”。 |\n| 修改位置 | 只读文本 | 否 | 回显 | 显示所选语言已保存的修改位置，未填写时显示“—”。 |\n| 菜单路由 | 只读文本 | 否 | 回显 | 显示所选语言已保存的菜单路由，未填写时显示“—”。 |\n| 修改内容 | 只读文本 | 否 | 回显 | 显示所选语言已保存的修改内容，未填写时显示“—”。 |\n| 注意事项 | 只读文本 | 否 | 回显 | 显示所选语言已保存的注意事项，未填写时显示“—”。 |\n| 修改后操作 | 只读文本 | 否 | 回显 | 显示所选语言已保存的修改后操作，未填写时显示“—”。 |",
     "useCaseRules": "• 前置条件：\n  1、用户已登录租户管理后台。\n  2、用户具备【业务管理-开票指引】的访问权限。\n  3、当前页签的开票指引列表中存在目标指引。\n\n• 操作流程：\n  1、用户在开票指引列表中选择目标行，点击【查看】。\n  2、系统按四列布局以只读文字展示【基本信息】和【处理方法】。字段名称在上，字段值在下，不显示输入框。问题原因位于【处理方法】区域的异常说明上方。系统默认选中【简体中文】，页底仅提供【关闭】和【预览】。\n  3、用户可切换至【English】【Português】或【Español】，核对对应语言的指引。\n  4、用户点击【预览】查看用户端的处理方法，关闭预览后返回查看页面。\n  5、用户点击【关闭】或面包屑中的【开票指引】，返回原页签。\n\n• 后置条件：系统保留原指引，不修改任何数据。\n\n• 校验规则：无。\n\n• 提示消息：无。\n\n• 消息通知：无。\n\n• 操作日志：查看不输出操作日志。",
     "menuPath": "4 功能需求 › 4.4 租户管理后台 › 4.4.1 业务管理 › 4.4.1.1 开票指引 › 4.4.1.1.1 查看",
     "prdSection": "4.4.1.1.1",
@@ -917,7 +958,7 @@ window.__USER_ANNOTATIONS__=[
     "title": "删除",
     "content": "",
     "fieldSpecs": "无。",
-    "useCaseRules": "• 前置条件：\n  1、用户已登录租户管理后台。\n  2、用户具备【业务管理-开票指引】的访问权限。\n  3、当前页签的开票指引列表中存在目标指引。\n\n• 操作流程：\n  1、用户在开票指引列表中选择目标行，点击【删除】。\n  2、系统打开【提示】弹窗，提示：“确认删除该开票指引？”。\n  3、用户点击【确定】，系统删除所选系统的该条指引并关闭弹窗。\n  4、用户点击【取消】或右上角的关闭图标，系统关闭弹窗并保留指引。\n\n• 后置条件：系统移除该条指引的全部语言内容并保留操作日志，已删除的指引编号不再使用。删除最后一条指引后，开票指引列表显示“暂无数据”。\n\n• 校验规则：\n  1、写入失败时，系统保留原指引和确认弹窗，不写入删除日志，并提示：“保存失败”。\n\n• 提示消息：无。\n\n• 消息通知：无。\n\n• 操作日志：用户操作成功后，系统在操作日志模块记录：操作时间、操作账号、操作模块、操作功能、操作明细、IP地址。\n\n| 字段 | 字段说明 | 规则/示例 |\n| --- | --- | --- |\n| 操作时间 | 操作发生时间 | 北京时间，精确到秒，格式为 YYYY-MM-DD HH:mm:ss。 |\n| 操作账号 | 登录系统的账号名称 | admin |\n| 操作模块 | 具体菜单名称 | 业务管理-开票指引 |\n| 操作功能 | 本次操作触发的功能动作名称 | 删除开票指引 |\n| 操作明细 | 本次操作的详细信息 | 删除开票指引，税局/平台/本地返回码：778，适用系统：TF ERP |\n| IP地址 | 触发操作的客户端IP |  |",
+    "useCaseRules": "• 前置条件：\n  1、用户已登录租户管理后台。\n  2、用户具备【业务管理-开票指引】的访问权限。\n  3、目标指引处于停用状态。启用状态的指引不显示【删除】按钮。\n\n• 操作流程：\n  1、用户在开票指引列表中选择目标行，点击【删除】。\n  2、系统打开【提示】弹窗，提示：“确认删除该开票指引？”。\n  3、用户点击【确定】，系统再次核对状态。指引仍为停用时，系统删除该条指引并关闭弹窗。若已启用或不存在，系统关闭弹窗并刷新列表，不执行删除。\n  4、用户点击【取消】或右上角的关闭图标，系统关闭弹窗并保留指引。\n\n• 后置条件：系统移除该条指引的全部语言内容并保留操作日志，已删除的指引编号不再使用。删除最后一条指引后，开票指引列表显示“暂无数据”。\n\n• 校验规则：\n  1、写入失败时，系统保留原指引和确认弹窗，不写入删除日志，并提示：“保存失败”。\n\n• 提示消息：无。\n\n• 消息通知：无。\n\n• 操作日志：用户操作成功后，系统在操作日志模块记录：操作时间、操作账号、操作模块、操作功能、操作明细、IP地址。\n\n| 字段 | 字段说明 | 规则/示例 |\n| --- | --- | --- |\n| 操作时间 | 操作发生时间 | 北京时间，精确到秒，格式为 YYYY-MM-DD HH:mm:ss。 |\n| 操作账号 | 登录系统的账号名称 | admin |\n| 操作模块 | 具体菜单名称 | 业务管理-开票指引 |\n| 操作功能 | 本次操作触发的功能动作名称 | 删除开票指引 |\n| 操作明细 | 本次操作的详细信息 | 删除开票指引，税局/平台/本地返回码：778，适用系统：TF ERP |\n| IP地址 | 触发操作的客户端IP |  |",
     "menuPath": "4 功能需求 › 4.4 租户管理后台 › 4.4.1 业务管理 › 4.4.1.1 开票指引 › 4.4.1.1.4 删除",
     "prdSection": "4.4.1.1.4",
     "type": "业务规则",
@@ -974,8 +1015,8 @@ window.__USER_ANNOTATIONS__=[
     "number": 6,
     "title": "查询",
     "content": "",
-    "fieldSpecs": "1、查询条件\n\n| 字段名称 | 类型 | 是否必填/必选 | 默认值 | 约束规则 |\n| --- | --- | --- | --- | --- |\n| 税局/平台/本地返回码 | 文本输入框 | 否 | 请输入税局/平台/本地返回码 | 去除首尾空白后精确匹配，区分大小写，保留前导零。留空时查询当前页签的全部指引。 |\n\n2、列表字段\n\n| 字段名称 | 类型 | 是否必填/必选 | 默认值 | 约束规则 |\n| --- | --- | --- | --- | --- |\n| 指引编号 | 只读文本 | 否 | 系统生成 | 位于复选框右侧、适用系统左侧。三个系统共用一个编号序列，编号全局唯一。历史指引按创建时间从早到晚补号，缺少创建时间和新增日志的指引按原列表从下往上的顺序优先补号。 |\n| 适用系统 | 只读文本 | 否 | 回显 | 显示所选指引所属的系统。 |\n| 税局/平台/本地返回码 | 只读文本 | 否 | 回显 | 显示当前指引的完整返回码。 |\n| 问题原因 | 只读文本 | 否 | 回显 | 紧跟返回码显示当前界面语言的问题原因，缺少译文时显示简体中文内容，两者都为空时显示“—”。 |\n| 修改位置 | 只读文本 | 否 | 回显 | 显示需要修改的资料所在位置。 |\n| 菜单路由 | 只读文本 | 否 | 回显 | 显示修改位置对应的菜单路由，未填写时显示“—”。 |\n| 修改内容 | 只读文本 | 否 | 回显 | 显示应修改的具体内容。 |\n| 操作人 | 只读文本 | 否 | 回显 | 显示该条指引最近一次成功新增或编辑的操作账号。无记录时显示“—”。 |\n| 操作时间 | 只读文本 | 否 | 回显 | 显示与操作人对应的北京时间，格式为 YYYY-MM-DD HH:mm:ss。无记录时显示“—”。 |",
-    "useCaseRules": "• 前置条件：\n  1、用户已登录租户管理后台。\n  2、用户具备【业务管理-开票指引】的访问权限。\n\n• 操作流程：\n  1、用户进入开票指引列表，默认查看全部系统，也可点击具体系统的页签。\n  2、用户输入查询条件，点击【查询】或按回车键。\n  3、系统仅展示当前页签中精确匹配的指引，无匹配记录时保留表头并显示“暂无数据”。\n  4、用户点击【重置】，系统清空条件并显示当前页签的全部指引。切换系统时，系统清空查询条件。\n  5、用户点击【刷新】，系统保留已提交的查询条件，重新读取当前页签的指引。\n  6、列表右下角显示当前页签符合查询条件的总条数，默认每页显示 50 条。用户可选择每页显示 10、20、50 或 100 条。查询、重置、切换页签或修改每页条数后返回首页。\n  7、用户可点击页码、【上一页】或【下一页】翻页，也可在【前往】输入页码后按回车键跳转。页码超出范围时跳转至最近的有效页。  \n  8、用户可勾选列表左侧的复选框选择指引。表头复选框用于全选或取消全选当前页，部分勾选时显示半选状态。翻页、修改每页条数、切换页签或重新加载列表时清空选择。\n\n• 后置条件：系统在操作按钮左侧依次显示操作人、操作时间。查看、预览及查询不改变这两列的值。\n\n• 校验规则：无。\n\n• 提示消息：无。\n\n• 消息通知：无。\n\n• 操作日志：查询不输出操作日志。\n\n<!-- 不写：刷新、导入、导出、重置 -->",
+    "fieldSpecs": "1、查询条件\n\n| 字段名称 | 类型 | 是否必填/必选 | 默认值 | 约束规则 |\n| --- | --- | --- | --- | --- |\n| 税局/平台/本地返回码 | 文本输入框 | 否 | 请输入税局/平台/本地返回码 | 去除首尾空白后精确匹配，区分大小写，保留前导零。留空时不限返回码。 |\n| 问题原因 | 文本输入框 | 否 | 请输入问题原因 | 按当前语言展示内容模糊查询，与返回码条件同时生效。 |\n\n2、列表字段\n\n| 字段名称 | 类型 | 是否必填/必选 | 默认值 | 约束规则 |\n| --- | --- | --- | --- | --- |\n| 指引编号 | 只读文本 | 否 | 系统生成 | 位于复选框右侧、返回码左侧。三个系统共用一个编号序列，编号全局唯一。历史指引按创建时间从早到晚补号，缺少创建时间和新增日志的指引按原列表从下往上的顺序优先补号。 |\n| 税局/平台/本地返回码 | 只读文本 | 否 | 回显 | 显示当前指引的完整返回码。 |\n| 问题原因 | 只读文本 | 否 | 回显 | 紧跟返回码显示当前界面语言的问题原因，缺少译文时显示简体中文内容，两者都为空时显示“—”。 |\n| 修改位置 | 只读文本 | 否 | 回显 | 显示需要修改的资料所在位置。 |\n| 菜单路由 | 只读文本 | 否 | 回显 | 显示修改位置对应的菜单路由，未填写时显示“—”。 |\n| 修改内容 | 只读文本 | 否 | 回显 | 显示应修改的具体内容。 |\n| 所属产品 | 只读文本 | 否 | 回显 | 显示指引适用的系统。 |\n| 状态 | 只读文本 | 否 | 启用 | 可切换为“启用”或“停用”。 |\n| 人员 | 只读文本 | 否 | 回显 | 分行显示创建账号、最近更新账号。无记录时显示“—”。 |\n| 时间 | 只读文本 | 否 | 回显 | 分行显示创建时间、最近更新时间。使用北京时间，格式为 YYYY-MM-DD HH:mm:ss。无记录时显示“—”。 |",
+    "useCaseRules": "• 前置条件：\n  1、用户已登录租户管理后台。\n  2、用户具备【业务管理-开票指引】的访问权限。\n\n• 操作流程：\n  1、用户进入开票指引列表，默认查看全部系统，也可点击具体系统的页签。\n  2、用户输入查询条件，点击【查询】或按回车键。\n  3、系统仅展示当前页签中符合所有查询条件的指引，无匹配记录时保留表头并显示“暂无数据”。\n  4、用户点击【重置】，系统清空条件并显示当前页签的全部指引。切换系统时，系统清空查询条件。\n  5、用户点击【刷新】，系统保留已提交的查询条件，重新读取当前页签的指引。\n  6、列表右下角显示当前页签符合查询条件的总条数，默认每页显示 50 条。用户可选择每页显示 10、20、50 或 100 条。查询、重置、切换页签或修改每页条数后返回首页。\n  7、用户可点击页码、【上一页】或【下一页】翻页，也可在【前往】输入页码后按回车键跳转。页码超出范围时跳转至最近的有效页。  \n  8、用户可勾选列表左侧的复选框选择指引。表头复选框用于全选或取消全选当前页，部分勾选时显示半选状态。翻页、修改每页条数、切换页签或重新加载列表时清空选择。\n\n• 后置条件：系统在操作按钮左侧依次显示人员、时间。编辑、启用或停用成功后更新最近更新账号和时间，并记录操作日志。查看、预览及查询不改变这两列的值。\n\n• 校验规则：无。\n\n• 提示消息：无。\n\n• 消息通知：无。\n\n• 操作日志：查询不输出操作日志。\n\n<!-- 不写：刷新、导入、导出、重置 -->",
     "menuPath": "4 功能需求 › 4.4 租户管理后台 › 4.4.1 业务管理 › 4.4.1.1 开票指引 › 4.4.1.1.6 查询",
     "prdSection": "4.4.1.1.6",
     "type": "业务规则",
@@ -1010,7 +1051,7 @@ window.__PRD_DATA__={
       ],
       "prd_section": "4.4.1.1.1",
       "page_key": "开票异常处理配置",
-      "_draft_fieldSpecs": "| 字段名称 | 类型 | 是否必填/必选 | 默认值 | 约束规则 |\n| --- | --- | --- | --- | --- |\n| 适用系统 | 只读文本 | 否 | 回显 | 显示所选指引所属的系统。 |\n| 税局/平台/本地返回码 | 只读文本 | 否 | 回显 | 显示该指引各语言共用的税局/平台/本地返回码。 |\n| 返回原文 | 只读文本 | 否 | 回显 | 位于返回码右侧，未填写时显示“—”。 |\n| 问题原因 | 只读文本 | 否 | 回显 | 显示所选语言已保存的问题原因，未填写时显示“—”。 |\n| 异常说明 | 只读文本 | 否 | 回显 | 单独占一行，保留所选语言已保存的富文本格式，未填写时显示“—”。 |\n| 修改位置 | 只读文本 | 否 | 回显 | 显示所选语言已保存的修改位置，未填写时显示“—”。 |\n| 菜单路由 | 只读文本 | 否 | 回显 | 显示所选语言已保存的菜单路由，未填写时显示“—”。 |\n| 修改内容 | 只读文本 | 否 | 回显 | 显示所选语言已保存的修改内容，未填写时显示“—”。 |\n| 注意事项 | 只读文本 | 否 | 回显 | 显示所选语言已保存的注意事项，未填写时显示“—”。 |\n| 修改后操作 | 只读文本 | 否 | 回显 | 显示所选语言已保存的修改后操作，未填写时显示“—”。 |",
+      "_draft_fieldSpecs": "| 字段名称 | 类型 | 是否必填/必选 | 默认值 | 约束规则 |\n| --- | --- | --- | --- | --- |\n| 适用系统 | 只读文本 | 否 | 回显 | 显示所选指引所属的系统。 |\n| 税局/平台/本地返回码 | 只读文本 | 否 | 回显 | 显示该指引各语言共用的税局/平台/本地返回码。 |\n| 返回原文 | 只读文本 | 否 | 回显 | 位于返回码右侧，未填写时显示“—”。 |\n| 状态 | 只读文本 | 否 | 回显 | 显示当前指引的状态，取值为“启用”或“停用”。 |\n| 问题原因 | 只读文本 | 否 | 回显 | 显示所选语言已保存的问题原因，未填写时显示“—”。 |\n| 异常说明 | 只读文本 | 否 | 回显 | 单独占一行，保留所选语言已保存的富文本格式，未填写时显示“—”。 |\n| 修改位置 | 只读文本 | 否 | 回显 | 显示所选语言已保存的修改位置，未填写时显示“—”。 |\n| 菜单路由 | 只读文本 | 否 | 回显 | 显示所选语言已保存的菜单路由，未填写时显示“—”。 |\n| 修改内容 | 只读文本 | 否 | 回显 | 显示所选语言已保存的修改内容，未填写时显示“—”。 |\n| 注意事项 | 只读文本 | 否 | 回显 | 显示所选语言已保存的注意事项，未填写时显示“—”。 |\n| 修改后操作 | 只读文本 | 否 | 回显 | 显示所选语言已保存的修改后操作，未填写时显示“—”。 |",
       "_draft_useCaseRules": "• 前置条件：\n  1、用户已登录租户管理后台。\n  2、用户具备【业务管理-开票指引】的访问权限。\n  3、当前页签的开票指引列表中存在目标指引。\n\n• 操作流程：\n  1、用户在开票指引列表中选择目标行，点击【查看】。\n  2、系统按四列布局以只读文字展示【基本信息】和【处理方法】。字段名称在上，字段值在下，不显示输入框。问题原因位于【处理方法】区域的异常说明上方。系统默认选中【简体中文】，页底仅提供【关闭】和【预览】。\n  3、用户可切换至【English】【Português】或【Español】，核对对应语言的指引。\n  4、用户点击【预览】查看用户端的处理方法，关闭预览后返回查看页面。\n  5、用户点击【关闭】或面包屑中的【开票指引】，返回原页签。\n\n• 后置条件：系统保留原指引，不修改任何数据。\n\n• 校验规则：无。\n\n• 提示消息：无。\n\n• 消息通知：无。\n\n• 操作日志：查看不输出操作日志。",
       "_isUserEdited": false,
       "_source": "prd-md:PRD-开票指引-2026-12-29-v1.18.md",
@@ -1059,7 +1100,7 @@ window.__PRD_DATA__={
       "prd_section": "4.4.1.1.4",
       "page_key": "开票异常处理配置",
       "_draft_fieldSpecs": "无。",
-      "_draft_useCaseRules": "• 前置条件：\n  1、用户已登录租户管理后台。\n  2、用户具备【业务管理-开票指引】的访问权限。\n  3、当前页签的开票指引列表中存在目标指引。\n\n• 操作流程：\n  1、用户在开票指引列表中选择目标行，点击【删除】。\n  2、系统打开【提示】弹窗，提示：“确认删除该开票指引？”。\n  3、用户点击【确定】，系统删除所选系统的该条指引并关闭弹窗。\n  4、用户点击【取消】或右上角的关闭图标，系统关闭弹窗并保留指引。\n\n• 后置条件：系统移除该条指引的全部语言内容并保留操作日志，已删除的指引编号不再使用。删除最后一条指引后，开票指引列表显示“暂无数据”。\n\n• 校验规则：\n  1、写入失败时，系统保留原指引和确认弹窗，不写入删除日志，并提示：“保存失败”。\n\n• 提示消息：无。\n\n• 消息通知：无。\n\n• 操作日志：用户操作成功后，系统在操作日志模块记录：操作时间、操作账号、操作模块、操作功能、操作明细、IP地址。\n\n| 字段 | 字段说明 | 规则/示例 |\n| --- | --- | --- |\n| 操作时间 | 操作发生时间 | 北京时间，精确到秒，格式为 YYYY-MM-DD HH:mm:ss。 |\n| 操作账号 | 登录系统的账号名称 | admin |\n| 操作模块 | 具体菜单名称 | 业务管理-开票指引 |\n| 操作功能 | 本次操作触发的功能动作名称 | 删除开票指引 |\n| 操作明细 | 本次操作的详细信息 | 删除开票指引，税局/平台/本地返回码：778，适用系统：TF ERP |\n| IP地址 | 触发操作的客户端IP |  |",
+      "_draft_useCaseRules": "• 前置条件：\n  1、用户已登录租户管理后台。\n  2、用户具备【业务管理-开票指引】的访问权限。\n  3、目标指引处于停用状态。启用状态的指引不显示【删除】按钮。\n\n• 操作流程：\n  1、用户在开票指引列表中选择目标行，点击【删除】。\n  2、系统打开【提示】弹窗，提示：“确认删除该开票指引？”。\n  3、用户点击【确定】，系统再次核对状态。指引仍为停用时，系统删除该条指引并关闭弹窗。若已启用或不存在，系统关闭弹窗并刷新列表，不执行删除。\n  4、用户点击【取消】或右上角的关闭图标，系统关闭弹窗并保留指引。\n\n• 后置条件：系统移除该条指引的全部语言内容并保留操作日志，已删除的指引编号不再使用。删除最后一条指引后，开票指引列表显示“暂无数据”。\n\n• 校验规则：\n  1、写入失败时，系统保留原指引和确认弹窗，不写入删除日志，并提示：“保存失败”。\n\n• 提示消息：无。\n\n• 消息通知：无。\n\n• 操作日志：用户操作成功后，系统在操作日志模块记录：操作时间、操作账号、操作模块、操作功能、操作明细、IP地址。\n\n| 字段 | 字段说明 | 规则/示例 |\n| --- | --- | --- |\n| 操作时间 | 操作发生时间 | 北京时间，精确到秒，格式为 YYYY-MM-DD HH:mm:ss。 |\n| 操作账号 | 登录系统的账号名称 | admin |\n| 操作模块 | 具体菜单名称 | 业务管理-开票指引 |\n| 操作功能 | 本次操作触发的功能动作名称 | 删除开票指引 |\n| 操作明细 | 本次操作的详细信息 | 删除开票指引，税局/平台/本地返回码：778，适用系统：TF ERP |\n| IP地址 | 触发操作的客户端IP |  |",
       "_isUserEdited": false,
       "_source": "prd-md:PRD-开票指引-2026-12-29-v1.18.md",
       "updatedAt": "2026-12-29T06:28:25.799Z"
@@ -1090,8 +1131,8 @@ window.__PRD_DATA__={
       ],
       "prd_section": "4.4.1.1.6",
       "page_key": "开票异常处理配置",
-      "_draft_fieldSpecs": "1、查询条件\n\n| 字段名称 | 类型 | 是否必填/必选 | 默认值 | 约束规则 |\n| --- | --- | --- | --- | --- |\n| 税局/平台/本地返回码 | 文本输入框 | 否 | 请输入税局/平台/本地返回码 | 去除首尾空白后精确匹配，区分大小写，保留前导零。留空时查询当前页签的全部指引。 |\n\n2、列表字段\n\n| 字段名称 | 类型 | 是否必填/必选 | 默认值 | 约束规则 |\n| --- | --- | --- | --- | --- |\n| 指引编号 | 只读文本 | 否 | 系统生成 | 位于复选框右侧、适用系统左侧。三个系统共用一个编号序列，编号全局唯一。历史指引按创建时间从早到晚补号，缺少创建时间和新增日志的指引按原列表从下往上的顺序优先补号。 |\n| 适用系统 | 只读文本 | 否 | 回显 | 显示所选指引所属的系统。 |\n| 税局/平台/本地返回码 | 只读文本 | 否 | 回显 | 显示当前指引的完整返回码。 |\n| 问题原因 | 只读文本 | 否 | 回显 | 紧跟返回码显示当前界面语言的问题原因，缺少译文时显示简体中文内容，两者都为空时显示“—”。 |\n| 修改位置 | 只读文本 | 否 | 回显 | 显示需要修改的资料所在位置。 |\n| 菜单路由 | 只读文本 | 否 | 回显 | 显示修改位置对应的菜单路由，未填写时显示“—”。 |\n| 修改内容 | 只读文本 | 否 | 回显 | 显示应修改的具体内容。 |\n| 操作人 | 只读文本 | 否 | 回显 | 显示该条指引最近一次成功新增或编辑的操作账号。无记录时显示“—”。 |\n| 操作时间 | 只读文本 | 否 | 回显 | 显示与操作人对应的北京时间，格式为 YYYY-MM-DD HH:mm:ss。无记录时显示“—”。 |",
-      "_draft_useCaseRules": "• 前置条件：\n  1、用户已登录租户管理后台。\n  2、用户具备【业务管理-开票指引】的访问权限。\n\n• 操作流程：\n  1、用户进入开票指引列表，默认查看全部系统，也可点击具体系统的页签。\n  2、用户输入查询条件，点击【查询】或按回车键。\n  3、系统仅展示当前页签中精确匹配的指引，无匹配记录时保留表头并显示“暂无数据”。\n  4、用户点击【重置】，系统清空条件并显示当前页签的全部指引。切换系统时，系统清空查询条件。\n  5、用户点击【刷新】，系统保留已提交的查询条件，重新读取当前页签的指引。\n  6、列表右下角显示当前页签符合查询条件的总条数，默认每页显示 50 条。用户可选择每页显示 10、20、50 或 100 条。查询、重置、切换页签或修改每页条数后返回首页。\n  7、用户可点击页码、【上一页】或【下一页】翻页，也可在【前往】输入页码后按回车键跳转。页码超出范围时跳转至最近的有效页。  \n  8、用户可勾选列表左侧的复选框选择指引。表头复选框用于全选或取消全选当前页，部分勾选时显示半选状态。翻页、修改每页条数、切换页签或重新加载列表时清空选择。\n\n• 后置条件：系统在操作按钮左侧依次显示操作人、操作时间。查看、预览及查询不改变这两列的值。\n\n• 校验规则：无。\n\n• 提示消息：无。\n\n• 消息通知：无。\n\n• 操作日志：查询不输出操作日志。\n\n<!-- 不写：刷新、导入、导出、重置 -->",
+      "_draft_fieldSpecs": "1、查询条件\n\n| 字段名称 | 类型 | 是否必填/必选 | 默认值 | 约束规则 |\n| --- | --- | --- | --- | --- |\n| 税局/平台/本地返回码 | 文本输入框 | 否 | 请输入税局/平台/本地返回码 | 去除首尾空白后精确匹配，区分大小写，保留前导零。留空时不限返回码。 |\n| 问题原因 | 文本输入框 | 否 | 请输入问题原因 | 按当前语言展示内容模糊查询，与返回码条件同时生效。 |\n\n2、列表字段\n\n| 字段名称 | 类型 | 是否必填/必选 | 默认值 | 约束规则 |\n| --- | --- | --- | --- | --- |\n| 指引编号 | 只读文本 | 否 | 系统生成 | 位于复选框右侧、返回码左侧。三个系统共用一个编号序列，编号全局唯一。历史指引按创建时间从早到晚补号，缺少创建时间和新增日志的指引按原列表从下往上的顺序优先补号。 |\n| 税局/平台/本地返回码 | 只读文本 | 否 | 回显 | 显示当前指引的完整返回码。 |\n| 问题原因 | 只读文本 | 否 | 回显 | 紧跟返回码显示当前界面语言的问题原因，缺少译文时显示简体中文内容，两者都为空时显示“—”。 |\n| 修改位置 | 只读文本 | 否 | 回显 | 显示需要修改的资料所在位置。 |\n| 菜单路由 | 只读文本 | 否 | 回显 | 显示修改位置对应的菜单路由，未填写时显示“—”。 |\n| 修改内容 | 只读文本 | 否 | 回显 | 显示应修改的具体内容。 |\n| 所属产品 | 只读文本 | 否 | 回显 | 显示指引适用的系统。 |\n| 状态 | 只读文本 | 否 | 启用 | 可切换为“启用”或“停用”。 |\n| 人员 | 只读文本 | 否 | 回显 | 分行显示创建账号、最近更新账号。无记录时显示“—”。 |\n| 时间 | 只读文本 | 否 | 回显 | 分行显示创建时间、最近更新时间。使用北京时间，格式为 YYYY-MM-DD HH:mm:ss。无记录时显示“—”。 |",
+      "_draft_useCaseRules": "• 前置条件：\n  1、用户已登录租户管理后台。\n  2、用户具备【业务管理-开票指引】的访问权限。\n\n• 操作流程：\n  1、用户进入开票指引列表，默认查看全部系统，也可点击具体系统的页签。\n  2、用户输入查询条件，点击【查询】或按回车键。\n  3、系统仅展示当前页签中符合所有查询条件的指引，无匹配记录时保留表头并显示“暂无数据”。\n  4、用户点击【重置】，系统清空条件并显示当前页签的全部指引。切换系统时，系统清空查询条件。\n  5、用户点击【刷新】，系统保留已提交的查询条件，重新读取当前页签的指引。\n  6、列表右下角显示当前页签符合查询条件的总条数，默认每页显示 50 条。用户可选择每页显示 10、20、50 或 100 条。查询、重置、切换页签或修改每页条数后返回首页。\n  7、用户可点击页码、【上一页】或【下一页】翻页，也可在【前往】输入页码后按回车键跳转。页码超出范围时跳转至最近的有效页。  \n  8、用户可勾选列表左侧的复选框选择指引。表头复选框用于全选或取消全选当前页，部分勾选时显示半选状态。翻页、修改每页条数、切换页签或重新加载列表时清空选择。\n\n• 后置条件：系统在操作按钮左侧依次显示人员、时间。编辑、启用或停用成功后更新最近更新账号和时间，并记录操作日志。查看、预览及查询不改变这两列的值。\n\n• 校验规则：无。\n\n• 提示消息：无。\n\n• 消息通知：无。\n\n• 操作日志：查询不输出操作日志。\n\n<!-- 不写：刷新、导入、导出、重置 -->",
       "_isUserEdited": false,
       "_source": "prd-md:PRD-开票指引-2026-12-29-v1.18.md",
       "updatedAt": "2026-12-29T06:28:25.799Z"
@@ -1107,7 +1148,7 @@ window.__USER_ANNOTATIONS__ = [
     "number": 1,
     "title": "查看",
     "content": "",
-    "fieldSpecs": "| 字段名称 | 类型 | 是否必填/必选 | 默认值 | 约束规则 |\n| --- | --- | --- | --- | --- |\n| 适用系统 | 只读文本 | 否 | 回显 | 显示所选指引所属的系统。 |\n| 税局/平台/本地返回码 | 只读文本 | 否 | 回显 | 显示该指引各语言共用的税局/平台/本地返回码。 |\n| 返回原文 | 只读文本 | 否 | 回显 | 位于返回码右侧，未填写时显示“—”。 |\n| 问题原因 | 只读文本 | 否 | 回显 | 显示所选语言已保存的问题原因，未填写时显示“—”。 |\n| 异常说明 | 只读文本 | 否 | 回显 | 单独占一行，保留所选语言已保存的富文本格式，未填写时显示“—”。 |\n| 修改位置 | 只读文本 | 否 | 回显 | 显示所选语言已保存的修改位置，未填写时显示“—”。 |\n| 菜单路由 | 只读文本 | 否 | 回显 | 显示所选语言已保存的菜单路由，未填写时显示“—”。 |\n| 修改内容 | 只读文本 | 否 | 回显 | 显示所选语言已保存的修改内容，未填写时显示“—”。 |\n| 注意事项 | 只读文本 | 否 | 回显 | 显示所选语言已保存的注意事项，未填写时显示“—”。 |\n| 修改后操作 | 只读文本 | 否 | 回显 | 显示所选语言已保存的修改后操作，未填写时显示“—”。 |",
+    "fieldSpecs": "| 字段名称 | 类型 | 是否必填/必选 | 默认值 | 约束规则 |\n| --- | --- | --- | --- | --- |\n| 适用系统 | 只读文本 | 否 | 回显 | 显示所选指引所属的系统。 |\n| 税局/平台/本地返回码 | 只读文本 | 否 | 回显 | 显示该指引各语言共用的税局/平台/本地返回码。 |\n| 返回原文 | 只读文本 | 否 | 回显 | 位于返回码右侧，未填写时显示“—”。 |\n| 状态 | 只读文本 | 否 | 回显 | 显示当前指引的状态，取值为“启用”或“停用”。 |\n| 问题原因 | 只读文本 | 否 | 回显 | 显示所选语言已保存的问题原因，未填写时显示“—”。 |\n| 异常说明 | 只读文本 | 否 | 回显 | 单独占一行，保留所选语言已保存的富文本格式，未填写时显示“—”。 |\n| 修改位置 | 只读文本 | 否 | 回显 | 显示所选语言已保存的修改位置，未填写时显示“—”。 |\n| 菜单路由 | 只读文本 | 否 | 回显 | 显示所选语言已保存的菜单路由，未填写时显示“—”。 |\n| 修改内容 | 只读文本 | 否 | 回显 | 显示所选语言已保存的修改内容，未填写时显示“—”。 |\n| 注意事项 | 只读文本 | 否 | 回显 | 显示所选语言已保存的注意事项，未填写时显示“—”。 |\n| 修改后操作 | 只读文本 | 否 | 回显 | 显示所选语言已保存的修改后操作，未填写时显示“—”。 |",
     "useCaseRules": "• 前置条件：\n  1、用户已登录租户管理后台。\n  2、用户具备【业务管理-开票指引】的访问权限。\n  3、当前页签的开票指引列表中存在目标指引。\n\n• 操作流程：\n  1、用户在开票指引列表中选择目标行，点击【查看】。\n  2、系统按四列布局以只读文字展示【基本信息】和【处理方法】。字段名称在上，字段值在下，不显示输入框。问题原因位于【处理方法】区域的异常说明上方。系统默认选中【简体中文】，页底仅提供【关闭】和【预览】。\n  3、用户可切换至【English】【Português】或【Español】，核对对应语言的指引。\n  4、用户点击【预览】查看用户端的处理方法，关闭预览后返回查看页面。\n  5、用户点击【关闭】或面包屑中的【开票指引】，返回原页签。\n\n• 后置条件：系统保留原指引，不修改任何数据。\n\n• 校验规则：无。\n\n• 提示消息：无。\n\n• 消息通知：无。\n\n• 操作日志：查看不输出操作日志。",
     "menuPath": "4 功能需求 › 4.4 租户管理后台 › 4.4.1 业务管理 › 4.4.1.1 开票指引 › 4.4.1.1.1 查看",
     "prdSection": "4.4.1.1.1",
@@ -1195,7 +1236,7 @@ window.__USER_ANNOTATIONS__ = [
     "title": "删除",
     "content": "",
     "fieldSpecs": "无。",
-    "useCaseRules": "• 前置条件：\n  1、用户已登录租户管理后台。\n  2、用户具备【业务管理-开票指引】的访问权限。\n  3、当前页签的开票指引列表中存在目标指引。\n\n• 操作流程：\n  1、用户在开票指引列表中选择目标行，点击【删除】。\n  2、系统打开【提示】弹窗，提示：“确认删除该开票指引？”。\n  3、用户点击【确定】，系统删除所选系统的该条指引并关闭弹窗。\n  4、用户点击【取消】或右上角的关闭图标，系统关闭弹窗并保留指引。\n\n• 后置条件：系统移除该条指引的全部语言内容并保留操作日志，已删除的指引编号不再使用。删除最后一条指引后，开票指引列表显示“暂无数据”。\n\n• 校验规则：\n  1、写入失败时，系统保留原指引和确认弹窗，不写入删除日志，并提示：“保存失败”。\n\n• 提示消息：无。\n\n• 消息通知：无。\n\n• 操作日志：用户操作成功后，系统在操作日志模块记录：操作时间、操作账号、操作模块、操作功能、操作明细、IP地址。\n\n| 字段 | 字段说明 | 规则/示例 |\n| --- | --- | --- |\n| 操作时间 | 操作发生时间 | 北京时间，精确到秒，格式为 YYYY-MM-DD HH:mm:ss。 |\n| 操作账号 | 登录系统的账号名称 | admin |\n| 操作模块 | 具体菜单名称 | 业务管理-开票指引 |\n| 操作功能 | 本次操作触发的功能动作名称 | 删除开票指引 |\n| 操作明细 | 本次操作的详细信息 | 删除开票指引，税局/平台/本地返回码：778，适用系统：TF ERP |\n| IP地址 | 触发操作的客户端IP |  |",
+    "useCaseRules": "• 前置条件：\n  1、用户已登录租户管理后台。\n  2、用户具备【业务管理-开票指引】的访问权限。\n  3、目标指引处于停用状态。启用状态的指引不显示【删除】按钮。\n\n• 操作流程：\n  1、用户在开票指引列表中选择目标行，点击【删除】。\n  2、系统打开【提示】弹窗，提示：“确认删除该开票指引？”。\n  3、用户点击【确定】，系统再次核对状态。指引仍为停用时，系统删除该条指引并关闭弹窗。若已启用或不存在，系统关闭弹窗并刷新列表，不执行删除。\n  4、用户点击【取消】或右上角的关闭图标，系统关闭弹窗并保留指引。\n\n• 后置条件：系统移除该条指引的全部语言内容并保留操作日志，已删除的指引编号不再使用。删除最后一条指引后，开票指引列表显示“暂无数据”。\n\n• 校验规则：\n  1、写入失败时，系统保留原指引和确认弹窗，不写入删除日志，并提示：“保存失败”。\n\n• 提示消息：无。\n\n• 消息通知：无。\n\n• 操作日志：用户操作成功后，系统在操作日志模块记录：操作时间、操作账号、操作模块、操作功能、操作明细、IP地址。\n\n| 字段 | 字段说明 | 规则/示例 |\n| --- | --- | --- |\n| 操作时间 | 操作发生时间 | 北京时间，精确到秒，格式为 YYYY-MM-DD HH:mm:ss。 |\n| 操作账号 | 登录系统的账号名称 | admin |\n| 操作模块 | 具体菜单名称 | 业务管理-开票指引 |\n| 操作功能 | 本次操作触发的功能动作名称 | 删除开票指引 |\n| 操作明细 | 本次操作的详细信息 | 删除开票指引，税局/平台/本地返回码：778，适用系统：TF ERP |\n| IP地址 | 触发操作的客户端IP |  |",
     "menuPath": "4 功能需求 › 4.4 租户管理后台 › 4.4.1 业务管理 › 4.4.1.1 开票指引 › 4.4.1.1.4 删除",
     "prdSection": "4.4.1.1.4",
     "type": "业务规则",
@@ -1252,8 +1293,8 @@ window.__USER_ANNOTATIONS__ = [
     "number": 6,
     "title": "查询",
     "content": "",
-    "fieldSpecs": "1、查询条件\n\n| 字段名称 | 类型 | 是否必填/必选 | 默认值 | 约束规则 |\n| --- | --- | --- | --- | --- |\n| 税局/平台/本地返回码 | 文本输入框 | 否 | 请输入税局/平台/本地返回码 | 去除首尾空白后精确匹配，区分大小写，保留前导零。留空时查询当前页签的全部指引。 |\n\n2、列表字段\n\n| 字段名称 | 类型 | 是否必填/必选 | 默认值 | 约束规则 |\n| --- | --- | --- | --- | --- |\n| 指引编号 | 只读文本 | 否 | 系统生成 | 位于复选框右侧、适用系统左侧。三个系统共用一个编号序列，编号全局唯一。历史指引按创建时间从早到晚补号，缺少创建时间和新增日志的指引按原列表从下往上的顺序优先补号。 |\n| 适用系统 | 只读文本 | 否 | 回显 | 显示所选指引所属的系统。 |\n| 税局/平台/本地返回码 | 只读文本 | 否 | 回显 | 显示当前指引的完整返回码。 |\n| 问题原因 | 只读文本 | 否 | 回显 | 紧跟返回码显示当前界面语言的问题原因，缺少译文时显示简体中文内容，两者都为空时显示“—”。 |\n| 修改位置 | 只读文本 | 否 | 回显 | 显示需要修改的资料所在位置。 |\n| 菜单路由 | 只读文本 | 否 | 回显 | 显示修改位置对应的菜单路由，未填写时显示“—”。 |\n| 修改内容 | 只读文本 | 否 | 回显 | 显示应修改的具体内容。 |\n| 操作人 | 只读文本 | 否 | 回显 | 显示该条指引最近一次成功新增或编辑的操作账号。无记录时显示“—”。 |\n| 操作时间 | 只读文本 | 否 | 回显 | 显示与操作人对应的北京时间，格式为 YYYY-MM-DD HH:mm:ss。无记录时显示“—”。 |",
-    "useCaseRules": "• 前置条件：\n  1、用户已登录租户管理后台。\n  2、用户具备【业务管理-开票指引】的访问权限。\n\n• 操作流程：\n  1、用户进入开票指引列表，默认查看全部系统，也可点击具体系统的页签。\n  2、用户输入查询条件，点击【查询】或按回车键。\n  3、系统仅展示当前页签中精确匹配的指引，无匹配记录时保留表头并显示“暂无数据”。\n  4、用户点击【重置】，系统清空条件并显示当前页签的全部指引。切换系统时，系统清空查询条件。\n  5、用户点击【刷新】，系统保留已提交的查询条件，重新读取当前页签的指引。\n  6、列表右下角显示当前页签符合查询条件的总条数，默认每页显示 50 条。用户可选择每页显示 10、20、50 或 100 条。查询、重置、切换页签或修改每页条数后返回首页。\n  7、用户可点击页码、【上一页】或【下一页】翻页，也可在【前往】输入页码后按回车键跳转。页码超出范围时跳转至最近的有效页。  \n  8、用户可勾选列表左侧的复选框选择指引。表头复选框用于全选或取消全选当前页，部分勾选时显示半选状态。翻页、修改每页条数、切换页签或重新加载列表时清空选择。\n\n• 后置条件：系统在操作按钮左侧依次显示操作人、操作时间。查看、预览及查询不改变这两列的值。\n\n• 校验规则：无。\n\n• 提示消息：无。\n\n• 消息通知：无。\n\n• 操作日志：查询不输出操作日志。\n\n<!-- 不写：刷新、导入、导出、重置 -->",
+    "fieldSpecs": "1、查询条件\n\n| 字段名称 | 类型 | 是否必填/必选 | 默认值 | 约束规则 |\n| --- | --- | --- | --- | --- |\n| 税局/平台/本地返回码 | 文本输入框 | 否 | 请输入税局/平台/本地返回码 | 去除首尾空白后精确匹配，区分大小写，保留前导零。留空时不限返回码。 |\n| 问题原因 | 文本输入框 | 否 | 请输入问题原因 | 按当前语言展示内容模糊查询，与返回码条件同时生效。 |\n\n2、列表字段\n\n| 字段名称 | 类型 | 是否必填/必选 | 默认值 | 约束规则 |\n| --- | --- | --- | --- | --- |\n| 指引编号 | 只读文本 | 否 | 系统生成 | 位于复选框右侧、返回码左侧。三个系统共用一个编号序列，编号全局唯一。历史指引按创建时间从早到晚补号，缺少创建时间和新增日志的指引按原列表从下往上的顺序优先补号。 |\n| 税局/平台/本地返回码 | 只读文本 | 否 | 回显 | 显示当前指引的完整返回码。 |\n| 问题原因 | 只读文本 | 否 | 回显 | 紧跟返回码显示当前界面语言的问题原因，缺少译文时显示简体中文内容，两者都为空时显示“—”。 |\n| 修改位置 | 只读文本 | 否 | 回显 | 显示需要修改的资料所在位置。 |\n| 菜单路由 | 只读文本 | 否 | 回显 | 显示修改位置对应的菜单路由，未填写时显示“—”。 |\n| 修改内容 | 只读文本 | 否 | 回显 | 显示应修改的具体内容。 |\n| 所属产品 | 只读文本 | 否 | 回显 | 显示指引适用的系统。 |\n| 状态 | 只读文本 | 否 | 启用 | 可切换为“启用”或“停用”。 |\n| 人员 | 只读文本 | 否 | 回显 | 分行显示创建账号、最近更新账号。无记录时显示“—”。 |\n| 时间 | 只读文本 | 否 | 回显 | 分行显示创建时间、最近更新时间。使用北京时间，格式为 YYYY-MM-DD HH:mm:ss。无记录时显示“—”。 |",
+    "useCaseRules": "• 前置条件：\n  1、用户已登录租户管理后台。\n  2、用户具备【业务管理-开票指引】的访问权限。\n\n• 操作流程：\n  1、用户进入开票指引列表，默认查看全部系统，也可点击具体系统的页签。\n  2、用户输入查询条件，点击【查询】或按回车键。\n  3、系统仅展示当前页签中符合所有查询条件的指引，无匹配记录时保留表头并显示“暂无数据”。\n  4、用户点击【重置】，系统清空条件并显示当前页签的全部指引。切换系统时，系统清空查询条件。\n  5、用户点击【刷新】，系统保留已提交的查询条件，重新读取当前页签的指引。\n  6、列表右下角显示当前页签符合查询条件的总条数，默认每页显示 50 条。用户可选择每页显示 10、20、50 或 100 条。查询、重置、切换页签或修改每页条数后返回首页。\n  7、用户可点击页码、【上一页】或【下一页】翻页，也可在【前往】输入页码后按回车键跳转。页码超出范围时跳转至最近的有效页。  \n  8、用户可勾选列表左侧的复选框选择指引。表头复选框用于全选或取消全选当前页，部分勾选时显示半选状态。翻页、修改每页条数、切换页签或重新加载列表时清空选择。\n\n• 后置条件：系统在操作按钮左侧依次显示人员、时间。编辑、启用或停用成功后更新最近更新账号和时间，并记录操作日志。查看、预览及查询不改变这两列的值。\n\n• 校验规则：无。\n\n• 提示消息：无。\n\n• 消息通知：无。\n\n• 操作日志：查询不输出操作日志。\n\n<!-- 不写：刷新、导入、导出、重置 -->",
     "menuPath": "4 功能需求 › 4.4 租户管理后台 › 4.4.1 业务管理 › 4.4.1.1 开票指引 › 4.4.1.1.6 查询",
     "prdSection": "4.4.1.1.6",
     "type": "业务规则",
@@ -1279,6 +1320,12 @@ const SYSTEMS=[{"zh":"租户管理后台","en":"Tenant Admin","pt":"Administraç
 const NAV=[{"zh":"工作台","en":"Workspace","pt":"Área de trabalho","spa":"Espacio de trabajo"},{"zh":"租户中心","en":"Tenant Center","pt":"Central de clientes","spa":"Centro de clientes"},{"zh":"帮助中心","en":"Help Center","pt":"Central de ajuda","spa":"Centro de ayuda"},{"zh":"公告中心","en":"Announcements","pt":"Comunicados","spa":"Anuncios"},{"zh":"产品中心","en":"Product Center","pt":"Central de produtos","spa":"Centro de productos"},{"zh":"财务中心","en":"Finance Center","pt":"Central financeira","spa":"Centro financiero"},{"zh":"业务管理","en":"Business Management","pt":"Gestão de negócios","spa":"Gestión de negocios"},{"zh":"增长运营","en":"Growth Operations","pt":"Gestão de crescimento","spa":"Gestión de crecimiento"},{"zh":"平台配置","en":"Platform Settings","pt":"Configuração da plataforma","spa":"Configuración de plataforma"},{"zh":"数据分析","en":"Analytics","pt":"Análise de dados","spa":"Análisis de datos"},{"zh":"系统管理","en":"System Management","pt":"Gestão do sistema","spa":"Gestión del sistema"}];
 const PAGECFG={"invoice":{"texts":[{"zh":"指引编号","en":"Guide ID","pt":"Nº do guia","spa":"N.º de guía"},{"zh":"﻿税局返回","en":"Tax authority response","pt":"Retorno do fisco","spa":"Respuesta de la autoridad fiscal"},{"zh":"处理方法","en":"Resolution","pt":"Como resolver","spa":"Cómo resolverlo"},{"zh":"系统提示的异常","en":"System error","pt":"Erro do sistema","spa":"Error del sistema"},{"zh":"异常说明","en":"Error description","pt":"Descrição do erro","spa":"Descripción del error"},{"zh":"影响","en":"Impact","pt":"Impacto","spa":"Impacto"},{"zh":"修改位置","en":"Where to edit","pt":"Onde alterar","spa":"Dónde modificar"},{"zh":"菜单路由","en":"Menu route","pt":"Rota do menu","spa":"Ruta del menú"},{"zh":"返回信息","en":"Response message","pt":"Mensagem de retorno","spa":"Mensaje de respuesta"},{"zh":"修改内容","en":"What to edit","pt":"O que alterar","spa":"Qué modificar"},{"zh":"注意事项","en":"Notes","pt":"Observações","spa":"Precauciones"},{"zh":"处理人","en":"Responsible person","pt":"Responsável","spa":"Responsable"},{"zh":"修改后操作","en":"Next steps","pt":"Próximos passos","spa":"Pasos siguientes"},{"zh":"关闭","en":"Close","pt":"Fechar","spa":"Cerrar"},{"zh":"取消","en":"Cancel","pt":"Cancelar","spa":"Cancelar"},{"zh":"保存","en":"Save","pt":"Salvar","spa":"Guardar"},{"zh":"请输入","en":"Enter ","pt":"Informe ","spa":"Ingrese "},{"zh":"暂无数据","en":"No data","pt":"Sem dados","spa":"Sin datos"},{"zh":"已保存","en":"Saved","pt":"Salvo","spa":"Guardado"},{"zh":"保存失败","en":"Could not save","pt":"Falha ao salvar","spa":"Error al guardar"},{"zh":"预览","en":"Preview","pt":"Prévia","spa":"Vista previa"},{"zh":"税局/平台/本地返回码","en":"Tax authority/platform/local response code","pt":"Código de retorno do fisco, da plataforma ou do sistema local","spa":"Código de respuesta de la autoridad fiscal, la plataforma o el sistema local"},{"zh":"返回原文","en":"Original response","pt":"Retorno original","spa":"Respuesta original"},{"zh":"税局/平台/本地返回原文","en":"Original response from the tax authority, platform or local system","pt":"Retorno original do fisco, da plataforma ou do sistema local","spa":"Respuesta original de la autoridad fiscal, la plataforma o el sistema local"},{"zh":"异常标题","en":"Error title","pt":"Título do erro","spa":"Título del error"},{"zh":"开票指引","en":"Invoice guide","pt":"Guia de emissão de notas","spa":"Guía de facturación"},{"zh":"异常说明标题","en":"Error description title","pt":"Título da descrição do erro","spa":"Título de la descripción del error"},{"zh":"异常说明正文","en":"Error description text","pt":"Texto da descrição do erro","spa":"Texto de la descripción del error"},{"zh":"异常影响","en":"Error impact","pt":"Impacto do erro","spa":"Impacto del error"},{"zh":"税局/平台/本地返回码已存在","en":"Response code already exists","pt":"Código de retorno já cadastrado","spa":"El código de respuesta ya existe"},{"zh":"多语言内容","en":"Multilingual content","pt":"Conteúdo multilíngue","spa":"Contenido multilingüe"},{"zh":"AI翻译","en":"AI translation","pt":"Tradução por IA","spa":"Traducción con IA"},{"zh":"提示","en":"Notice","pt":"Aviso","spa":"Aviso"},{"zh":"确定","en":"Confirm","pt":"Confirmar","spa":"Confirmar"},{"zh":"确认删除该开票指引？","en":"Delete this invoicing guide?","pt":"Excluir esta orientação de faturamento?","spa":"¿Eliminar esta guía de facturación?"},{"zh":"操作日志","en":"Operation log","pt":"Registro de operações","spa":"Registro de operaciones"},{"zh":"操作时间","en":"Operation time","pt":"Data e hora","spa":"Fecha y hora"},{"zh":"操作账号","en":"Account","pt":"Conta","spa":"Cuenta"},{"zh":"操作模块","en":"Module","pt":"Módulo","spa":"Módulo"},{"zh":"一级菜单","en":"Main menu","pt":"Menu principal","spa":"Menú principal"},{"zh":"二级菜单","en":"Submenu","pt":"Submenu","spa":"Submenú"},{"zh":"操作功能","en":"Action","pt":"Ação","spa":"Acción"},{"zh":"操作明细","en":"Details","pt":"Detalhes","spa":"Detalles"},{"zh":"IP地址","en":"IP address","pt":"Endereço IP","spa":"Dirección IP"},{"zh":"全部操作账号","en":"All accounts","pt":"Todas as contas","spa":"Todas las cuentas"},{"zh":"全部操作模块","en":"All modules","pt":"Todos os módulos","spa":"Todos los módulos"},{"zh":"全部二级菜单","en":"All submenus","pt":"Todos os submenus","spa":"Todos los submenús"},{"zh":"适用系统","en":"System","pt":"Sistema","spa":"Sistema"},{"zh":"原信息","en":"Previous values","pt":"Informações anteriores","spa":"Información anterior"},{"zh":"新信息","en":"New values","pt":"Novas informações","spa":"Información nueva"},{"zh":"（空）","en":"(empty)","pt":"(vazio)","spa":"(vacío)"},{"zh":"已修改","en":"Changed","pt":"Alterado","spa":"Modificado"},{"zh":"无变更","en":"No changes","pt":"Sem alterações","spa":"Sin cambios"},{"zh":"新增开票指引","en":"Add invoice guide","pt":"Adicionar guia de emissão de notas","spa":"Añadir guía de facturación"},{"zh":"编辑开票指引","en":"Edit invoice guide","pt":"Editar guia de emissão de notas","spa":"Editar guía de facturación"},{"zh":"删除开票指引","en":"Delete invoice guide","pt":"Excluir guia de emissão de notas","spa":"Eliminar guía de facturación"},{"zh":"开始日期","en":"Start date","pt":"Data inicial","spa":"Fecha inicial"},{"zh":"结束日期","en":"End date","pt":"Data final","spa":"Fecha final"},{"zh":"查询","en":"Search","pt":"Consultar","spa":"Consultar"},{"zh":"重置","en":"Reset","pt":"Limpar","spa":"Restablecer"},{"zh":"导出","en":"Export","pt":"Exportar","spa":"Exportar"},{"zh":"全选","en":"Select all","pt":"Selecionar tudo","spa":"Seleccionar todo"},{"zh":"已选 {n} 项","en":"{n} selected","pt":"{n} selecionados","spa":"{n} seleccionados"},{"zh":"共 {n} 条","en":"{n} records","pt":"{n} registros","spa":"{n} registros"},{"zh":"每页条数","en":"Page size","pt":"Itens por página","spa":"Registros por página"},{"zh":"{n}条/页","en":"{n} / page","pt":"{n} / página","spa":"{n} / página"},{"zh":"上一页","en":"Previous page","pt":"Página anterior","spa":"Página anterior"},{"zh":"下一页","en":"Next page","pt":"Próxima página","spa":"Página siguiente"},{"zh":"前往","en":"Go to","pt":"Ir para","spa":"Ir a"},{"zh":"页","en":"Page","pt":"Página","spa":"Página"},{"zh":"查看","en":"View","pt":"Visualizar","spa":"Ver"},{"zh":"问题原因","en":"Cause","pt":"Causa do problema","spa":"Causa del problema"},{"zh":"导入","en":"Import","pt":"Importar","spa":"Importar"},{"zh":"操作人","en":"Operator","pt":"Operador","spa":"Operador"},{"zh":"按勾选导出","en":"Export selected","pt":"Exportar selecionados","spa":"Exportar seleccionados"},{"zh":"按筛选导出","en":"Export filtered results","pt":"Exportar resultados filtrados","spa":"Exportar resultados filtrados"},{"zh":"全部","en":"All","pt":"Todos","spa":"Todos"},{"zh":"基本信息","en":"Basic information","pt":"Informações básicas","spa":"Información básica"},{"zh":"请选择适用系统","en":"Select a system","pt":"Selecione o sistema","spa":"Seleccione el sistema"}]},"categories":{"texts":[{"zh":"开放接口文档","en":"Open API Docs","pt":"Documentação da API","spa":"Documentación de la API"},{"zh":"超级管理员（超级管理员）","en":"Super Admin (Super Admin)","pt":"Superadministrador (Superadministrador)","spa":"Superadministrador (Superadministrador)"},{"zh":"分类管理","en":"Category Management","pt":"Gestão de categorias","spa":"Gestión de categorías"},{"zh":"刊登系统","en":"Listing System","pt":"Sistema de anúncios","spa":"Sistema de publicaciones"},{"zh":"下方列表与新建都只作用于当前系统","en":"The list and new entries apply only to the current system","pt":"A lista e os novos registros se aplicam apenas ao sistema atual","spa":"La lista y los nuevos registros solo se aplican al sistema actual"},{"zh":"新增","en":"Add","pt":"Adicionar","spa":"Añadir"},{"zh":"刷新","en":"Refresh","pt":"Atualizar","spa":"Actualizar"},{"zh":"名称","en":"Name","pt":"Nome","spa":"Nombre"},{"zh":"简称","en":"Short name","pt":"Nome curto","spa":"Nombre corto"},{"zh":"排序","en":"Order","pt":"Ordem","spa":"Orden"},{"zh":"内容数","en":"Items","pt":"Itens","spa":"Elementos"},{"zh":"状态","en":"Status","pt":"Status","spa":"Estado"},{"zh":"人员","en":"User","pt":"Usuário","spa":"Usuario"},{"zh":"时间","en":"Time","pt":"Data e hora","spa":"Fecha y hora"},{"zh":"操作","en":"Actions","pt":"Ações","spa":"Acciones"},{"zh":"ERP帮助文档","en":"ERP Help Docs","pt":"Documentação do ERP","spa":"Documentación del ERP"},{"zh":"视频教程","en":"Video Tutorials","pt":"Tutoriais em vídeo","spa":"Tutoriales en vídeo"},{"zh":"视频","en":"Video","pt":"Vídeo","spa":"Vídeo"},{"zh":"显示","en":"Visible","pt":"Visível","spa":"Visible"},{"zh":"创建：","en":"Created: ","pt":"Criação: ","spa":"Creación: "},{"zh":"编辑","en":"Edit","pt":"Editar","spa":"Editar"},{"zh":"添加子级","en":"Add child","pt":"Adicionar subcategoria","spa":"Añadir subcategoría"},{"zh":"隐藏","en":"Hide","pt":"Ocultar","spa":"Ocultar"},{"zh":"删除","en":"Delete","pt":"Excluir","spa":"Eliminar"},{"zh":"展开菜单","en":"Expand menu","pt":"Expandir menu","spa":"Expandir menú"},{"zh":"折叠菜单","en":"Collapse menu","pt":"Recolher menu","spa":"Contraer menú"}]}};
 window.PAGECFG={...PAGECFG,audit:{title:"操作日志"}};const dict=new Map([...SYSTEMS,...NAV,...PAGECFG.categories.texts,...PAGECFG.invoice.texts].map(r=>[r.zh,window.__DESIGN_CHOICE__.locales.map(k=>r[k])]));
+for(const [key,...values] of [
+ ['所属产品','Product','Produto','Producto'],['状态','Status','Status','Estado'],['人员','Users','Usuários','Usuarios'],['时间','Time','Data e hora','Fecha y hora'],
+ ['创建','Created','Criação','Creación'],['更新','Updated','Atualização','Actualización'],
+ ['已启用','Enabled','Ativo','Activo'],['已停用','Disabled','Inativo','Inactivo'],['启用','Enable','Ativar','Activar'],['停用','Disable','Desativar','Desactivar'],
+ ['启用开票指引','Enable invoice guide','Ativar guia de faturamento','Activar guía de facturación'],['停用开票指引','Disable invoice guide','Desativar guia de faturamento','Desactivar guía de facturación']
+])dict.set(key,[key,...values])
 const picker=document.querySelector('#lang'),nodes=[],walker=document.createTreeWalker(document.querySelector('#app'),NodeFilter.SHOW_TEXT);
 while(walker.nextNode()){
  const n=walker.currentNode,key=n.data.startsWith('创建：')?'创建：':n.data;
@@ -28275,7 +28322,7 @@ Vue.createApp({components:{RichDescription,ElDropdown:ElementPlus.ElDropdown,ElD
   sync()
  })
 
-const example={code:'778',
+const example={code:'778',createdBy:'admin',createdAt:Date.parse('2026-12-29T10:00:00+08:00'),
  responseText:'Rejeição 778: Operação com NCM inexistente',
  en:{'问题原因':'The NCM code for an item on this invoice was not found.',
  '异常说明':'The NCM must be a valid eight-digit code. The invoice was not issued. Correct the product details before resubmitting with the same invoice number.',
@@ -28327,9 +28374,9 @@ function switchSystem(name){
  reload()
 }
 const rows=ref([]),draft=ref(null),selected=ref(null),errors=ref({}),editing=ref(-1)
-const methodKeys=['问题原因','异常说明',...details]
+const methodKeys=['问题原因',...details,'异常说明']
 const groups=[
- {heading:'基本信息',keys:['适用系统',codeKey,'返回原文']},
+ {heading:'基本信息',keys:['适用系统',codeKey,'返回原文','状态']},
  {heading:'处理方法',keys:methodKeys}
 ]
 // Merge legacy text per language in memory. Persist only when the user saves.
@@ -28355,11 +28402,12 @@ function normalizeRow(row){
 }
 const responseCode=raw=>raw.trim().match(/(?:Rejeição\s+|^)(\d+)\s*:/i)?.[1]||''
 const exportDropdown=ref(null)
+const reasonText=ref(''),reasonQuery=ref('')
 const filterText=ref(''),filterCode=ref('')
-function search(){page.value=1;filterCode.value=filterText.value.trim()}
-function resetFilter(){page.value=1;filterText.value=filterCode.value=''}
+function search(){page.value=1;filterCode.value=filterText.value.trim();reasonQuery.value=reasonText.value.trim().toLowerCase()}
+function resetFilter(){page.value=1;reasonText.value=reasonQuery.value=filterText.value=filterCode.value=''}
 const matched=computed(()=>rows.value.map((row,i)=>({row,i,operation:row.operation}))
- .filter(({row})=>!filterCode.value||row.code===filterCode.value))
+ .filter(({row})=>(!filterCode.value||row.code===filterCode.value)&&content(row,'问题原因').toLowerCase().includes(reasonQuery.value)))
 const displayed=computed(()=>matched.value.filter(({row})=>!system.value||row.system===system.value))
 const page=ref(1),pageSize=ref(50)
 const pageCount=computed(()=>Math.max(1,Math.ceil(displayed.value.length/pageSize.value)))
@@ -28428,7 +28476,43 @@ function readState(){
  }
  return numberGuides(all)
 }
-function reload(){rows.value=readState().rows.map(normalizeRow)}
+function reload(){
+ const state=readState()
+ rows.value=state.rows.map(row=>{
+  normalizeRow(row)
+  row.enabled??=true
+  if(!row.createdBy||(!row.updatedAt&&row.operation)){
+   let system=row.system,code=row.code
+   for(const event of state.logs){
+    if(event.system!==system||String(event.code)!==code)continue
+    if(event.action.startsWith('删除'))break
+    if(event.action.startsWith('新增')){
+     row.createdBy??=event.account
+     row.createdAt??=event.at
+     break
+    }
+    row.updatedBy??=event.account
+    row.updatedAt??=event.at
+    system=event.changes?.find(c=>c.key==='适用系统')?.oldValue||system
+    code=String(event.previous??code)
+   }
+   if(!row.updatedAt&&row.operation?.at&&row.operation.at!==row.createdAt){
+    row.updatedAt=row.operation.at
+    row.updatedBy=row.operation.account
+   }
+  }
+  if(row.system===systems[0]&&row.code===example.code&&row.responseText===example.responseText){
+   row.createdBy ||= example.createdBy
+   row.createdAt ||= example.createdAt
+  }
+  return row
+ })
+}
+function toggleGuide(i){
+ const next=rows.value.slice(),row={...next[i],enabled:!next[i].enabled}
+ next[i]=row
+ persist(next,row.enabled?'启用':'停用',row)
+}
 reload()
 const viewing=ref(false),editSession=ref(0)
 function changeDescription(text,html){
@@ -28444,7 +28528,7 @@ function edit(index=-1,readonly=false){
  viewing.value=readonly
  editing.value=index
  writing.value='zh'
- draft.value=index<0?{system:system.value,code:'',responseText:'',zh:{}}:JSON.parse(JSON.stringify(rows.value[index]))
+ draft.value=index<0?{enabled:true,system:system.value,code:'',responseText:'',zh:{}}:JSON.parse(JSON.stringify(rows.value[index]))
  errors.value={}
  editor.value.show()
  nextTick(()=>editor.value?.querySelector('.scroll')?.scrollTo(0,0))
@@ -28457,6 +28541,7 @@ function show(row){
 }
 function multiline(key){return ![codeKey,'修改位置','菜单路由'].includes(key)}
 function valueOf(k){
+ if(k==='状态')return statusLabel(draft.value.enabled)
  if(k===codeKey)return draft.value.code
  if(k==='返回原文')return draft.value.responseText||''
  return draft.value[writing.value]?.[k]||''
@@ -28469,18 +28554,36 @@ function change(k,v){
 }
 function content(row,k){return row[locales[lang.value]]?.[k]?.trim()||row.zh[k]||''}
 function body(k){return selected.value[writing.value]?.[k]?.trim()||selected.value.zh[k]||''}
-function required(k){return k==='适用系统'||k===codeKey||k==='返回原文'||(writing.value==='zh'&&methodKeys.includes(k))}
-function askRemove(row){pending.value=row;removal.value.showModal()}
+function statusLabel(on){return lang.value===0?(on?'启用':'停用'):t(on?'已启用':'已停用')}
+function required(k){return k==='状态'||k==='适用系统'||k===codeKey||k==='返回原文'||(writing.value==='zh'&&methodKeys.includes(k))}
+function askRemove(row){if(row.enabled!==false)return;pending.value=row;removal.value.showModal()}
 function remove(){
- if(rows.value.includes(pending.value)&&persist(rows.value.filter(row=>row!==pending.value),'删除',pending.value))removal.value.close()
+ const row=pending.value
+ if(!rows.value.includes(row)||row?.enabled!==false){removal.value.close();return}
+ if(persist(null,'删除',row))removal.value.close()
 }
 function persist(next,action,row,before){
  try{
-  let {logs,lastGuideNo}=readState()
+  let {logs,lastGuideNo,rows:stored}=readState()
+  if(action==='删除'){
+   const current=stored.find(item=>item.guideNo===row.guideNo)
+   if(current?.enabled!==false){
+    removal.value.close()
+    reload()
+    return false
+   }
+   row=current
+   next=stored.filter(item=>item!==current).map(item=>{item.enabled??=true;return normalizeRow(item)})
+  }
   const entry=audit.entry(action,row,before)
   if(action==='新增'){
    row.guideNo=guideNumber(++lastGuideNo)
    row.createdAt=entry.at
+   row.createdBy=entry.account
+   row.enabled??=true
+  }else if(action!=='删除'){
+   row.updatedAt=entry.at
+   row.updatedBy=entry.account
   }
   if(action!=='删除')row.operation={account:entry.account,at:entry.at}
   logs.unshift(entry)
@@ -28515,7 +28618,7 @@ function save(){
 }
 function useAudit(){
  const clock=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'})
- const actions={'新增':'新增开票指引','编辑':'编辑开票指引','删除':'删除开票指引'}
+ const actions={'启用':'启用开票指引','停用':'停用开票指引','新增':'新增开票指引','编辑':'编辑开票指引','删除':'删除开票指引'}
  function entry(action,row,before){
   const changes=[]
   function compare(key,locale,oldValue='',newValue=''){
@@ -28523,6 +28626,7 @@ function useAudit(){
   }
   if(before){
    compare('适用系统',null,before.system,row.system)
+   compare('状态',null,before.enabled?'启用':'停用',row.enabled?'启用':'停用')
    compare('返回原文',null,before.responseText||'',row.responseText||'')
    for(const key of methodKeys)for(const locale of locales){
     if(key==='异常说明'&&before[locale]?.[key]===row[locale]?.[key]&&descriptionHtml(before[locale])!==descriptionHtml(row[locale]))changes.push({key,locale,formatOnly:true})
@@ -28554,7 +28658,7 @@ function useAudit(){
   for(const [heading,side] of [['原信息','oldValue'],['新信息','newValue']]){
    if(side==='oldValue'&&!changed.length)continue
    lines.push('--'+t(heading)+'--')
-   for(const change of changed)lines.push(label(change.key,change.locale)+colon+value(change[side]))
+   for(const change of changed)lines.push(label(change.key,change.locale)+colon+(change.key==='状态'?statusLabel(change[side]==='启用'):value(change[side])))
   }
   return lines.concat(legacy).join('\n')
  }
@@ -28599,7 +28703,7 @@ function useAudit(){
  return Vue.reactive({formatTime:at=>clock.format(at),entry,form,records,query,reset,headers,cells,picked,all,toggleAll,page,pages,size,visible,download})
 }
 const audit=useAudit()
-return {checkedRows,allChecked,selectPage,page,pageSize,pageCount,pageRows,pageNumbers,listGrid,jump,exportDropdown,filterText,search,resetFilter,displayed,editSession,lang,changeDescription,descriptionHtml,previewDescription,viewing,logging,logExpanded,openLogs,audit,systems,systemTabs,counts,system,switchSystem,locales,names,writing,removal,pending,askRemove,remove,content,active,expanded,openPage,t,title,details,groups,rows,editor,preview,selected,edit,editing,show,body,draft,errors,save,valueOf,change,required,multiline,reload}
+return {statusLabel,reasonText,toggleGuide,checkedRows,allChecked,selectPage,page,pageSize,pageCount,pageRows,pageNumbers,listGrid,jump,exportDropdown,filterText,search,resetFilter,displayed,editSession,lang,changeDescription,descriptionHtml,previewDescription,viewing,logging,logExpanded,openLogs,audit,systems,systemTabs,counts,system,switchSystem,locales,names,writing,removal,pending,askRemove,remove,content,active,expanded,openPage,t,title,details,groups,rows,editor,preview,selected,edit,editing,show,body,draft,errors,save,valueOf,change,required,multiline,reload}
 }}).mount('#invoice')
 const pageId=new URLSearchParams(location.search).get('page');if(pageId==='categories')help.click();if(pageId==='audit')logAnchor.querySelector('button').click()
 })()
